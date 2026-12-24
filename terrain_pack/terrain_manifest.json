@@ -1,0 +1,4624 @@
+{
+  "format": "pixel-traks-terrain",
+  "version": 1,
+  "tile_count": 416,
+  "canvas": {
+    "width": 64,
+    "height": 96
+  },
+  "grid": {
+    "projection": {
+      "screen_x": "x - y",
+      "screen_y": "(x + y) / 2 - z",
+      "world_units_per_tile": 16,
+      "zoom": 2,
+      "origin_world": [
+        16,
+        20
+      ]
+    },
+    "canvas": {
+      "width": 64,
+      "height": 96,
+      "format": "RGBA",
+      "resampling": "nearest"
+    },
+    "diamond": {
+      "width": 64,
+      "height": 32,
+      "top": [
+        32,
+        40
+      ],
+      "right": [
+        64,
+        56
+      ],
+      "bottom": [
+        32,
+        72
+      ],
+      "left": [
+        0,
+        56
+      ]
+    },
+    "anchor": {
+      "mode": "top_diamond",
+      "pixel": [
+        32,
+        40
+      ],
+      "world": [
+        16,
+        20
+      ],
+      "note": "Every terrain tile shares the same 64x96 canvas and top-diamond anchor at (32, 40); place tiles on the same 32x16-iso-step grid."
+    },
+    "godot": {
+      "tile_shape": "isometric",
+      "tile_layout": "diamond_down",
+      "texture_region_size": [
+        64,
+        96
+      ],
+      "tile_size": [
+        64,
+        32
+      ],
+      "tile_offset_axis": "horizontal",
+      "y_sort_origin": [
+        32,
+        56
+      ],
+      "usage": "Create a TileSetAtlasSource per folder or per 64x96 texture with a 64x96 region; use a 64x32 isometric TileMapLayer grid and offset tiles by the shared top-diamond anchor (32, 40)."
+    }
+  },
+  "bitmask_systems": {
+    "blob47": {
+      "name": "47-tile reduced blob",
+      "bits": {
+        "N": 1,
+        "NE": 2,
+        "E": 4,
+        "SE": 8,
+        "S": 16,
+        "SW": 32,
+        "W": 64,
+        "NW": 128
+      },
+      "bit_order": "clockwise from N: N=1, NE=2, E=4, SE=8, S=16, SW=32, W=64, NW=128",
+      "neighbor_coords": {
+        "N": [
+          0,
+          -1
+        ],
+        "NE": [
+          1,
+          -1
+        ],
+        "E": [
+          1,
+          0
+        ],
+        "SE": [
+          1,
+          1
+        ],
+        "S": [
+          0,
+          1
+        ],
+        "SW": [
+          -1,
+          1
+        ],
+        "W": [
+          -1,
+          0
+        ],
+        "NW": [
+          -1,
+          -1
+        ]
+      },
+      "rule": "Corner bits are kept only when both adjacent cardinal bits are set; 47 canonical masks.",
+      "masks": [
+        0,
+        1,
+        4,
+        5,
+        7,
+        16,
+        17,
+        20,
+        21,
+        23,
+        28,
+        29,
+        31,
+        64,
+        65,
+        68,
+        69,
+        71,
+        80,
+        81,
+        84,
+        85,
+        87,
+        92,
+        93,
+        95,
+        112,
+        113,
+        116,
+        117,
+        119,
+        124,
+        125,
+        127,
+        193,
+        197,
+        199,
+        209,
+        213,
+        215,
+        221,
+        223,
+        241,
+        245,
+        247,
+        253,
+        255
+      ]
+    },
+    "fence4": {
+      "name": "4-bit cardinal connector",
+      "bits": {
+        "N": 1,
+        "E": 2,
+        "S": 4,
+        "W": 8
+      },
+      "bit_order": "N=-y, E=+x, S=+y, W=-x; N=1, E=2, S=4, W=8",
+      "neighbor_coords": {
+        "N": [
+          0,
+          -1
+        ],
+        "E": [
+          1,
+          0
+        ],
+        "S": [
+          0,
+          1
+        ],
+        "W": [
+          -1,
+          0
+        ]
+      },
+      "masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    }
+  },
+  "transition_sets": {
+    "dirt_path_over_grass": {
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false
+    },
+    "cobblestone_over_grass": {
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false
+    },
+    "plowed_soil_over_grass": {
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false
+    },
+    "sand_shore_over_grass": {
+      "base": "grass",
+      "overlay": "sand",
+      "water": false
+    },
+    "water_shore_over_sand": {
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true
+    },
+    "water_shore_over_grass": {
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true
+    }
+  },
+  "cliff_levels": {
+    "1": 8.0,
+    "2": 16.0
+  },
+  "counts": {
+    "base": 26,
+    "transitions": 282,
+    "cliffs": 32,
+    "ramps": 16,
+    "bridges": 12,
+    "fences": 48,
+    "terrain_total": 416
+  },
+  "tiles": [
+    {
+      "name": "grass_base",
+      "category": "base",
+      "subcategory": "ground_grass",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/base/grass_base.png"
+    },
+    {
+      "name": "grass_clover",
+      "category": "base",
+      "subcategory": "ground_grass",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/base/grass_clover.png"
+    },
+    {
+      "name": "grass_wildflowers",
+      "category": "base",
+      "subcategory": "ground_grass",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/base/grass_wildflowers.png"
+    },
+    {
+      "name": "grass_pebbles",
+      "category": "base",
+      "subcategory": "ground_grass",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/base/grass_pebbles.png"
+    },
+    {
+      "name": "grass_tufts",
+      "category": "base",
+      "subcategory": "ground_grass",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/base/grass_tufts.png"
+    },
+    {
+      "name": "grass_worn",
+      "category": "base",
+      "subcategory": "ground_grass",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/base/grass_worn.png"
+    },
+    {
+      "name": "soil_dry_tilled",
+      "category": "base",
+      "subcategory": "ground_soil",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/base/soil_dry_tilled.png"
+    },
+    {
+      "name": "soil_watered_dark",
+      "category": "base",
+      "subcategory": "ground_soil",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/base/soil_watered_dark.png"
+    },
+    {
+      "name": "soil_dry_furrowed",
+      "category": "base",
+      "subcategory": "ground_soil",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/base/soil_dry_furrowed.png"
+    },
+    {
+      "name": "soil_watered_furrowed",
+      "category": "base",
+      "subcategory": "ground_soil",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/base/soil_watered_furrowed.png"
+    },
+    {
+      "name": "soil_fallow_weedy",
+      "category": "base",
+      "subcategory": "ground_soil",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/base/soil_fallow_weedy.png"
+    },
+    {
+      "name": "sand",
+      "category": "base",
+      "subcategory": "ground_soil",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/base/sand.png"
+    },
+    {
+      "name": "path_dirt",
+      "category": "base",
+      "subcategory": "ground_path",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/base/path_dirt.png"
+    },
+    {
+      "name": "path_gravel",
+      "category": "base",
+      "subcategory": "ground_path",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/base/path_gravel.png"
+    },
+    {
+      "name": "path_cobblestone",
+      "category": "base",
+      "subcategory": "ground_cobble",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/base/path_cobblestone.png"
+    },
+    {
+      "name": "path_flagstone",
+      "category": "base",
+      "subcategory": "ground_flagstone",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/base/path_flagstone.png"
+    },
+    {
+      "name": "floor_wood_deck",
+      "category": "base",
+      "subcategory": "ground_floor",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/base/floor_wood_deck.png"
+    },
+    {
+      "name": "floor_barn_wood",
+      "category": "base",
+      "subcategory": "ground_floor",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/base/floor_barn_wood.png"
+    },
+    {
+      "name": "water_deep_0",
+      "category": "base",
+      "subcategory": "ground_water",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/base/water_deep_0.png"
+    },
+    {
+      "name": "water_deep_1",
+      "category": "base",
+      "subcategory": "ground_water",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/base/water_deep_1.png"
+    },
+    {
+      "name": "water_deep_2",
+      "category": "base",
+      "subcategory": "ground_water",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/base/water_deep_2.png"
+    },
+    {
+      "name": "water_shallow_0",
+      "category": "base",
+      "subcategory": "ground_water",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/base/water_shallow_0.png"
+    },
+    {
+      "name": "water_shallow_1",
+      "category": "base",
+      "subcategory": "ground_water",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/base/water_shallow_1.png"
+    },
+    {
+      "name": "water_shallow_2",
+      "category": "base",
+      "subcategory": "ground_water",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/base/water_shallow_2.png"
+    },
+    {
+      "name": "water_lilypads",
+      "category": "base",
+      "subcategory": "ground_water",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/base/water_lilypads.png"
+    },
+    {
+      "name": "water_reeds",
+      "category": "base",
+      "subcategory": "ground_water",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/base/water_reeds.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_000",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 0,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_000.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_001",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 1,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_001.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_004",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 4,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_004.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_005",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 5,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_005.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_007",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 7,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_007.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_016",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 16,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_016.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_017",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 17,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_017.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_020",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 20,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_020.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_021",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 21,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_021.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_023",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 23,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_023.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_028",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 28,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_028.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_029",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 29,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_029.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_031",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 31,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_031.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_064",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 64,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_064.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_065",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 65,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_065.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_068",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 68,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_068.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_069",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 69,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_069.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_071",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 71,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_071.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_080",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 80,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_080.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_081",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 81,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_081.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_084",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 84,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_084.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_085",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 85,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_085.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_087",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 87,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_087.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_092",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 92,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_092.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_093",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 93,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_093.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_095",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 95,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_095.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_112",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 112,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_112.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_113",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 113,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_113.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_116",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 116,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_116.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_117",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 117,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_117.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_119",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 119,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_119.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_124",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 124,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_124.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_125",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 125,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_125.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_127",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 127,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_127.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_193",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 193,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_193.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_197",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 197,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_197.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_199",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 199,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_199.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_209",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 209,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_209.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_213",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 213,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_213.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_215",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 215,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_215.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_221",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 221,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_221.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_223",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 223,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_223.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_241",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 241,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_241.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_245",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 245,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_245.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_247",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 247,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_247.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_253",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 253,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_253.png"
+    },
+    {
+      "name": "blob_dirt_path_over_grass_255",
+      "category": "transition",
+      "subcategory": "dirt_path_over_grass",
+      "bitmask": 255,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "path_dirt",
+      "water": false,
+      "path": "terrain/transitions/blob_dirt_path_over_grass_255.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_000",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 0,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_000.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_001",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 1,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_001.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_004",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 4,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_004.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_005",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 5,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_005.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_007",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 7,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_007.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_016",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 16,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_016.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_017",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 17,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_017.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_020",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 20,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_020.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_021",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 21,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_021.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_023",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 23,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_023.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_028",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 28,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_028.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_029",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 29,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_029.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_031",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 31,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_031.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_064",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 64,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_064.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_065",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 65,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_065.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_068",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 68,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_068.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_069",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 69,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_069.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_071",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 71,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_071.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_080",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 80,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_080.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_081",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 81,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_081.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_084",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 84,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_084.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_085",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 85,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_085.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_087",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 87,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_087.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_092",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 92,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_092.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_093",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 93,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_093.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_095",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 95,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_095.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_112",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 112,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_112.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_113",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 113,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_113.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_116",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 116,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_116.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_117",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 117,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_117.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_119",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 119,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_119.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_124",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 124,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_124.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_125",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 125,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_125.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_127",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 127,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_127.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_193",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 193,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_193.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_197",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 197,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_197.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_199",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 199,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_199.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_209",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 209,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_209.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_213",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 213,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_213.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_215",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 215,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_215.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_221",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 221,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_221.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_223",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 223,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_223.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_241",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 241,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_241.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_245",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 245,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_245.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_247",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 247,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_247.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_253",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 253,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_253.png"
+    },
+    {
+      "name": "blob_cobblestone_over_grass_255",
+      "category": "transition",
+      "subcategory": "cobblestone_over_grass",
+      "bitmask": 255,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "cobble",
+      "water": false,
+      "path": "terrain/transitions/blob_cobblestone_over_grass_255.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_000",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 0,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_000.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_001",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 1,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_001.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_004",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 4,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_004.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_005",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 5,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_005.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_007",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 7,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_007.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_016",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 16,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_016.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_017",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 17,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_017.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_020",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 20,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_020.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_021",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 21,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_021.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_023",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 23,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_023.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_028",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 28,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_028.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_029",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 29,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_029.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_031",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 31,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_031.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_064",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 64,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_064.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_065",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 65,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_065.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_068",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 68,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_068.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_069",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 69,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_069.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_071",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 71,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_071.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_080",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 80,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_080.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_081",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 81,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_081.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_084",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 84,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_084.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_085",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 85,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_085.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_087",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 87,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_087.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_092",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 92,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_092.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_093",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 93,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_093.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_095",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 95,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_095.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_112",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 112,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_112.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_113",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 113,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_113.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_116",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 116,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_116.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_117",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 117,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_117.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_119",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 119,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_119.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_124",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 124,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_124.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_125",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 125,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_125.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_127",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 127,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_127.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_193",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 193,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_193.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_197",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 197,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_197.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_199",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 199,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_199.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_209",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 209,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_209.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_213",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 213,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_213.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_215",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 215,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_215.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_221",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 221,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_221.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_223",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 223,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_223.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_241",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 241,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_241.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_245",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 245,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_245.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_247",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 247,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_247.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_253",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 253,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_253.png"
+    },
+    {
+      "name": "blob_plowed_soil_over_grass_255",
+      "category": "transition",
+      "subcategory": "plowed_soil_over_grass",
+      "bitmask": 255,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "soil_dry_furrowed",
+      "water": false,
+      "path": "terrain/transitions/blob_plowed_soil_over_grass_255.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_000",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 0,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_000.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_001",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 1,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_001.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_004",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 4,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_004.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_005",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 5,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_005.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_007",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 7,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_007.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_016",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 16,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_016.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_017",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 17,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_017.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_020",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 20,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_020.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_021",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 21,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_021.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_023",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 23,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_023.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_028",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 28,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_028.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_029",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 29,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_029.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_031",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 31,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_031.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_064",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 64,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_064.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_065",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 65,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_065.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_068",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 68,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_068.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_069",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 69,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_069.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_071",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 71,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_071.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_080",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 80,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_080.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_081",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 81,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_081.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_084",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 84,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_084.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_085",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 85,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_085.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_087",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 87,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_087.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_092",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 92,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_092.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_093",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 93,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_093.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_095",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 95,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_095.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_112",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 112,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_112.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_113",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 113,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_113.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_116",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 116,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_116.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_117",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 117,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_117.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_119",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 119,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_119.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_124",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 124,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_124.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_125",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 125,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_125.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_127",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 127,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_127.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_193",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 193,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_193.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_197",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 197,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_197.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_199",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 199,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_199.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_209",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 209,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_209.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_213",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 213,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_213.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_215",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 215,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_215.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_221",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 221,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_221.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_223",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 223,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_223.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_241",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 241,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_241.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_245",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 245,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_245.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_247",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 247,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_247.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_253",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 253,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_253.png"
+    },
+    {
+      "name": "blob_sand_shore_over_grass_255",
+      "category": "transition",
+      "subcategory": "sand_shore_over_grass",
+      "bitmask": 255,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "sand",
+      "water": false,
+      "path": "terrain/transitions/blob_sand_shore_over_grass_255.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_000",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 0,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_000.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_001",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 1,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_001.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_004",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 4,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_004.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_005",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 5,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_005.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_007",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 7,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_007.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_016",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 16,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_016.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_017",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 17,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_017.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_020",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 20,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_020.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_021",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 21,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_021.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_023",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 23,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_023.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_028",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 28,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_028.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_029",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 29,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_029.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_031",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 31,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_031.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_064",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 64,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_064.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_065",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 65,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_065.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_068",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 68,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_068.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_069",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 69,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_069.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_071",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 71,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_071.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_080",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 80,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_080.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_081",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 81,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_081.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_084",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 84,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_084.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_085",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 85,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_085.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_087",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 87,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_087.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_092",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 92,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_092.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_093",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 93,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_093.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_095",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 95,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_095.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_112",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 112,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_112.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_113",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 113,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_113.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_116",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 116,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_116.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_117",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 117,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_117.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_119",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 119,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_119.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_124",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 124,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_124.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_125",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 125,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_125.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_127",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 127,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_127.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_193",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 193,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_193.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_197",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 197,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_197.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_199",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 199,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_199.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_209",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 209,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_209.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_213",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 213,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_213.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_215",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 215,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_215.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_221",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 221,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_221.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_223",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 223,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_223.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_241",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 241,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_241.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_245",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 245,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_245.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_247",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 247,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_247.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_253",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 253,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_253.png"
+    },
+    {
+      "name": "blob_water_shore_over_sand_255",
+      "category": "transition",
+      "subcategory": "water_shore_over_sand",
+      "bitmask": 255,
+      "bitmask_system": "blob47",
+      "base": "sand",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_sand_255.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_000",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 0,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_000.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_001",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 1,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_001.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_004",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 4,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_004.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_005",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 5,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_005.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_007",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 7,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_007.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_016",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 16,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_016.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_017",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 17,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_017.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_020",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 20,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_020.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_021",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 21,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_021.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_023",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 23,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_023.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_028",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 28,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_028.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_029",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 29,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_029.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_031",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 31,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_031.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_064",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 64,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_064.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_065",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 65,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_065.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_068",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 68,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_068.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_069",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 69,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_069.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_071",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 71,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_071.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_080",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 80,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_080.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_081",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 81,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_081.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_084",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 84,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_084.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_085",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 85,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_085.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_087",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 87,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_087.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_092",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 92,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_092.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_093",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 93,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_093.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_095",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 95,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_095.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_112",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 112,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_112.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_113",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 113,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_113.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_116",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 116,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_116.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_117",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 117,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_117.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_119",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 119,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_119.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_124",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 124,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_124.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_125",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 125,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_125.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_127",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 127,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_127.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_193",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 193,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_193.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_197",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 197,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_197.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_199",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 199,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_199.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_209",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 209,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_209.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_213",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 213,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_213.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_215",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 215,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_215.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_221",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 221,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_221.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_223",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 223,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_223.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_241",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 241,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_241.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_245",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 245,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_245.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_247",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 247,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_247.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_253",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 253,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_253.png"
+    },
+    {
+      "name": "blob_water_shore_over_grass_255",
+      "category": "transition",
+      "subcategory": "water_shore_over_grass",
+      "bitmask": 255,
+      "bitmask_system": "blob47",
+      "base": "grass",
+      "overlay": "water_shallow",
+      "water": true,
+      "path": "terrain/transitions/blob_water_shore_over_grass_255.png"
+    },
+    {
+      "name": "cliff_top_1",
+      "category": "cliff",
+      "subcategory": "top",
+      "kind": "top",
+      "level": 1,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_top_1.png"
+    },
+    {
+      "name": "cliff_top_2",
+      "category": "cliff",
+      "subcategory": "top",
+      "kind": "top",
+      "level": 2,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_top_2.png"
+    },
+    {
+      "name": "cliff_straight_NE_1",
+      "category": "cliff",
+      "subcategory": "straight_NE",
+      "kind": "straight_NE",
+      "level": 1,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_straight_NE_1.png"
+    },
+    {
+      "name": "cliff_straight_NW_1",
+      "category": "cliff",
+      "subcategory": "straight_NW",
+      "kind": "straight_NW",
+      "level": 1,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_straight_NW_1.png"
+    },
+    {
+      "name": "cliff_straight_SE_1",
+      "category": "cliff",
+      "subcategory": "straight_SE",
+      "kind": "straight_SE",
+      "level": 1,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_straight_SE_1.png"
+    },
+    {
+      "name": "cliff_straight_SW_1",
+      "category": "cliff",
+      "subcategory": "straight_SW",
+      "kind": "straight_SW",
+      "level": 1,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_straight_SW_1.png"
+    },
+    {
+      "name": "cliff_outer_N_1",
+      "category": "cliff",
+      "subcategory": "outer_N",
+      "kind": "outer_N",
+      "level": 1,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_outer_N_1.png"
+    },
+    {
+      "name": "cliff_inner_N_1",
+      "category": "cliff",
+      "subcategory": "inner_N",
+      "kind": "inner_N",
+      "level": 1,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_inner_N_1.png"
+    },
+    {
+      "name": "cliff_outer_E_1",
+      "category": "cliff",
+      "subcategory": "outer_E",
+      "kind": "outer_E",
+      "level": 1,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_outer_E_1.png"
+    },
+    {
+      "name": "cliff_inner_E_1",
+      "category": "cliff",
+      "subcategory": "inner_E",
+      "kind": "inner_E",
+      "level": 1,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_inner_E_1.png"
+    },
+    {
+      "name": "cliff_outer_S_1",
+      "category": "cliff",
+      "subcategory": "outer_S",
+      "kind": "outer_S",
+      "level": 1,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_outer_S_1.png"
+    },
+    {
+      "name": "cliff_inner_S_1",
+      "category": "cliff",
+      "subcategory": "inner_S",
+      "kind": "inner_S",
+      "level": 1,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_inner_S_1.png"
+    },
+    {
+      "name": "cliff_outer_W_1",
+      "category": "cliff",
+      "subcategory": "outer_W",
+      "kind": "outer_W",
+      "level": 1,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_outer_W_1.png"
+    },
+    {
+      "name": "cliff_inner_W_1",
+      "category": "cliff",
+      "subcategory": "inner_W",
+      "kind": "inner_W",
+      "level": 1,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_inner_W_1.png"
+    },
+    {
+      "name": "cliff_seawall_SW_1",
+      "category": "cliff",
+      "subcategory": "seawall_SW",
+      "kind": "seawall_SW",
+      "level": 1,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_seawall_SW_1.png"
+    },
+    {
+      "name": "cliff_seawall_SE_1",
+      "category": "cliff",
+      "subcategory": "seawall_SE",
+      "kind": "seawall_SE",
+      "level": 1,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_seawall_SE_1.png"
+    },
+    {
+      "name": "cliff_seawall_S_1",
+      "category": "cliff",
+      "subcategory": "seawall_S",
+      "kind": "seawall_S",
+      "level": 1,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_seawall_S_1.png"
+    },
+    {
+      "name": "cliff_straight_NE_2",
+      "category": "cliff",
+      "subcategory": "straight_NE",
+      "kind": "straight_NE",
+      "level": 2,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_straight_NE_2.png"
+    },
+    {
+      "name": "cliff_straight_NW_2",
+      "category": "cliff",
+      "subcategory": "straight_NW",
+      "kind": "straight_NW",
+      "level": 2,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_straight_NW_2.png"
+    },
+    {
+      "name": "cliff_straight_SE_2",
+      "category": "cliff",
+      "subcategory": "straight_SE",
+      "kind": "straight_SE",
+      "level": 2,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_straight_SE_2.png"
+    },
+    {
+      "name": "cliff_straight_SW_2",
+      "category": "cliff",
+      "subcategory": "straight_SW",
+      "kind": "straight_SW",
+      "level": 2,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_straight_SW_2.png"
+    },
+    {
+      "name": "cliff_outer_N_2",
+      "category": "cliff",
+      "subcategory": "outer_N",
+      "kind": "outer_N",
+      "level": 2,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_outer_N_2.png"
+    },
+    {
+      "name": "cliff_inner_N_2",
+      "category": "cliff",
+      "subcategory": "inner_N",
+      "kind": "inner_N",
+      "level": 2,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_inner_N_2.png"
+    },
+    {
+      "name": "cliff_outer_E_2",
+      "category": "cliff",
+      "subcategory": "outer_E",
+      "kind": "outer_E",
+      "level": 2,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_outer_E_2.png"
+    },
+    {
+      "name": "cliff_inner_E_2",
+      "category": "cliff",
+      "subcategory": "inner_E",
+      "kind": "inner_E",
+      "level": 2,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_inner_E_2.png"
+    },
+    {
+      "name": "cliff_outer_S_2",
+      "category": "cliff",
+      "subcategory": "outer_S",
+      "kind": "outer_S",
+      "level": 2,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_outer_S_2.png"
+    },
+    {
+      "name": "cliff_inner_S_2",
+      "category": "cliff",
+      "subcategory": "inner_S",
+      "kind": "inner_S",
+      "level": 2,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_inner_S_2.png"
+    },
+    {
+      "name": "cliff_outer_W_2",
+      "category": "cliff",
+      "subcategory": "outer_W",
+      "kind": "outer_W",
+      "level": 2,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_outer_W_2.png"
+    },
+    {
+      "name": "cliff_inner_W_2",
+      "category": "cliff",
+      "subcategory": "inner_W",
+      "kind": "inner_W",
+      "level": 2,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_inner_W_2.png"
+    },
+    {
+      "name": "cliff_seawall_SW_2",
+      "category": "cliff",
+      "subcategory": "seawall_SW",
+      "kind": "seawall_SW",
+      "level": 2,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_seawall_SW_2.png"
+    },
+    {
+      "name": "cliff_seawall_SE_2",
+      "category": "cliff",
+      "subcategory": "seawall_SE",
+      "kind": "seawall_SE",
+      "level": 2,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_seawall_SE_2.png"
+    },
+    {
+      "name": "cliff_seawall_S_2",
+      "category": "cliff",
+      "subcategory": "seawall_S",
+      "kind": "seawall_S",
+      "level": 2,
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/cliffs/cliff_seawall_S_2.png"
+    },
+    {
+      "name": "grass_ramp_NE",
+      "category": "ramp",
+      "subcategory": "grass_ramp",
+      "kind": "grass_ramp",
+      "direction": "NE",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/ramps/grass_ramp_NE.png"
+    },
+    {
+      "name": "grass_ramp_NW",
+      "category": "ramp",
+      "subcategory": "grass_ramp",
+      "kind": "grass_ramp",
+      "direction": "NW",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/ramps/grass_ramp_NW.png"
+    },
+    {
+      "name": "grass_ramp_SE",
+      "category": "ramp",
+      "subcategory": "grass_ramp",
+      "kind": "grass_ramp",
+      "direction": "SE",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/ramps/grass_ramp_SE.png"
+    },
+    {
+      "name": "grass_ramp_SW",
+      "category": "ramp",
+      "subcategory": "grass_ramp",
+      "kind": "grass_ramp",
+      "direction": "SW",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/ramps/grass_ramp_SW.png"
+    },
+    {
+      "name": "dirt_ramp_NE",
+      "category": "ramp",
+      "subcategory": "dirt_ramp",
+      "kind": "dirt_ramp",
+      "direction": "NE",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/ramps/dirt_ramp_NE.png"
+    },
+    {
+      "name": "dirt_ramp_NW",
+      "category": "ramp",
+      "subcategory": "dirt_ramp",
+      "kind": "dirt_ramp",
+      "direction": "NW",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/ramps/dirt_ramp_NW.png"
+    },
+    {
+      "name": "dirt_ramp_SE",
+      "category": "ramp",
+      "subcategory": "dirt_ramp",
+      "kind": "dirt_ramp",
+      "direction": "SE",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/ramps/dirt_ramp_SE.png"
+    },
+    {
+      "name": "dirt_ramp_SW",
+      "category": "ramp",
+      "subcategory": "dirt_ramp",
+      "kind": "dirt_ramp",
+      "direction": "SW",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/ramps/dirt_ramp_SW.png"
+    },
+    {
+      "name": "stone_steps_NE",
+      "category": "ramp",
+      "subcategory": "stone_steps",
+      "kind": "stone_steps",
+      "direction": "NE",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/ramps/stone_steps_NE.png"
+    },
+    {
+      "name": "stone_steps_NW",
+      "category": "ramp",
+      "subcategory": "stone_steps",
+      "kind": "stone_steps",
+      "direction": "NW",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/ramps/stone_steps_NW.png"
+    },
+    {
+      "name": "stone_steps_SE",
+      "category": "ramp",
+      "subcategory": "stone_steps",
+      "kind": "stone_steps",
+      "direction": "SE",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/ramps/stone_steps_SE.png"
+    },
+    {
+      "name": "stone_steps_SW",
+      "category": "ramp",
+      "subcategory": "stone_steps",
+      "kind": "stone_steps",
+      "direction": "SW",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/ramps/stone_steps_SW.png"
+    },
+    {
+      "name": "wood_stairs_NE",
+      "category": "ramp",
+      "subcategory": "wood_stairs",
+      "kind": "wood_stairs",
+      "direction": "NE",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/ramps/wood_stairs_NE.png"
+    },
+    {
+      "name": "wood_stairs_NW",
+      "category": "ramp",
+      "subcategory": "wood_stairs",
+      "kind": "wood_stairs",
+      "direction": "NW",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/ramps/wood_stairs_NW.png"
+    },
+    {
+      "name": "wood_stairs_SE",
+      "category": "ramp",
+      "subcategory": "wood_stairs",
+      "kind": "wood_stairs",
+      "direction": "SE",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/ramps/wood_stairs_SE.png"
+    },
+    {
+      "name": "wood_stairs_SW",
+      "category": "ramp",
+      "subcategory": "wood_stairs",
+      "kind": "wood_stairs",
+      "direction": "SW",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/ramps/wood_stairs_SW.png"
+    },
+    {
+      "name": "bridge_wood_NE_SW_left_end",
+      "category": "bridge",
+      "subcategory": "wood",
+      "kind": "wood",
+      "axis": "NE_SW",
+      "segment": "left_end",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/bridges/bridge_wood_NE_SW_left_end.png"
+    },
+    {
+      "name": "bridge_wood_NE_SW_middle",
+      "category": "bridge",
+      "subcategory": "wood",
+      "kind": "wood",
+      "axis": "NE_SW",
+      "segment": "middle",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/bridges/bridge_wood_NE_SW_middle.png"
+    },
+    {
+      "name": "bridge_wood_NE_SW_right_end",
+      "category": "bridge",
+      "subcategory": "wood",
+      "kind": "wood",
+      "axis": "NE_SW",
+      "segment": "right_end",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/bridges/bridge_wood_NE_SW_right_end.png"
+    },
+    {
+      "name": "bridge_wood_NW_SE_left_end",
+      "category": "bridge",
+      "subcategory": "wood",
+      "kind": "wood",
+      "axis": "NW_SE",
+      "segment": "left_end",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/bridges/bridge_wood_NW_SE_left_end.png"
+    },
+    {
+      "name": "bridge_wood_NW_SE_middle",
+      "category": "bridge",
+      "subcategory": "wood",
+      "kind": "wood",
+      "axis": "NW_SE",
+      "segment": "middle",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/bridges/bridge_wood_NW_SE_middle.png"
+    },
+    {
+      "name": "bridge_wood_NW_SE_right_end",
+      "category": "bridge",
+      "subcategory": "wood",
+      "kind": "wood",
+      "axis": "NW_SE",
+      "segment": "right_end",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/bridges/bridge_wood_NW_SE_right_end.png"
+    },
+    {
+      "name": "bridge_stone_NE_SW_left_end",
+      "category": "bridge",
+      "subcategory": "stone",
+      "kind": "stone",
+      "axis": "NE_SW",
+      "segment": "left_end",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/bridges/bridge_stone_NE_SW_left_end.png"
+    },
+    {
+      "name": "bridge_stone_NE_SW_middle",
+      "category": "bridge",
+      "subcategory": "stone",
+      "kind": "stone",
+      "axis": "NE_SW",
+      "segment": "middle",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/bridges/bridge_stone_NE_SW_middle.png"
+    },
+    {
+      "name": "bridge_stone_NE_SW_right_end",
+      "category": "bridge",
+      "subcategory": "stone",
+      "kind": "stone",
+      "axis": "NE_SW",
+      "segment": "right_end",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/bridges/bridge_stone_NE_SW_right_end.png"
+    },
+    {
+      "name": "bridge_stone_NW_SE_left_end",
+      "category": "bridge",
+      "subcategory": "stone",
+      "kind": "stone",
+      "axis": "NW_SE",
+      "segment": "left_end",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/bridges/bridge_stone_NW_SE_left_end.png"
+    },
+    {
+      "name": "bridge_stone_NW_SE_middle",
+      "category": "bridge",
+      "subcategory": "stone",
+      "kind": "stone",
+      "axis": "NW_SE",
+      "segment": "middle",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/bridges/bridge_stone_NW_SE_middle.png"
+    },
+    {
+      "name": "bridge_stone_NW_SE_right_end",
+      "category": "bridge",
+      "subcategory": "stone",
+      "kind": "stone",
+      "axis": "NW_SE",
+      "segment": "right_end",
+      "bitmask": null,
+      "bitmask_system": null,
+      "path": "terrain/bridges/bridge_stone_NW_SE_right_end.png"
+    },
+    {
+      "name": "fence_wood_00",
+      "category": "fence",
+      "subcategory": "fence_wood",
+      "fence_set": "fence_wood",
+      "bitmask": 0,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/fence_wood_00.png"
+    },
+    {
+      "name": "fence_wood_01",
+      "category": "fence",
+      "subcategory": "fence_wood",
+      "fence_set": "fence_wood",
+      "bitmask": 1,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/fence_wood_01.png"
+    },
+    {
+      "name": "fence_wood_02",
+      "category": "fence",
+      "subcategory": "fence_wood",
+      "fence_set": "fence_wood",
+      "bitmask": 2,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/fence_wood_02.png"
+    },
+    {
+      "name": "fence_wood_03",
+      "category": "fence",
+      "subcategory": "fence_wood",
+      "fence_set": "fence_wood",
+      "bitmask": 3,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/fence_wood_03.png"
+    },
+    {
+      "name": "fence_wood_04",
+      "category": "fence",
+      "subcategory": "fence_wood",
+      "fence_set": "fence_wood",
+      "bitmask": 4,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/fence_wood_04.png"
+    },
+    {
+      "name": "fence_wood_05",
+      "category": "fence",
+      "subcategory": "fence_wood",
+      "fence_set": "fence_wood",
+      "bitmask": 5,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/fence_wood_05.png"
+    },
+    {
+      "name": "fence_wood_06",
+      "category": "fence",
+      "subcategory": "fence_wood",
+      "fence_set": "fence_wood",
+      "bitmask": 6,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/fence_wood_06.png"
+    },
+    {
+      "name": "fence_wood_07",
+      "category": "fence",
+      "subcategory": "fence_wood",
+      "fence_set": "fence_wood",
+      "bitmask": 7,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/fence_wood_07.png"
+    },
+    {
+      "name": "fence_wood_08",
+      "category": "fence",
+      "subcategory": "fence_wood",
+      "fence_set": "fence_wood",
+      "bitmask": 8,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/fence_wood_08.png"
+    },
+    {
+      "name": "fence_wood_09",
+      "category": "fence",
+      "subcategory": "fence_wood",
+      "fence_set": "fence_wood",
+      "bitmask": 9,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/fence_wood_09.png"
+    },
+    {
+      "name": "fence_wood_10",
+      "category": "fence",
+      "subcategory": "fence_wood",
+      "fence_set": "fence_wood",
+      "bitmask": 10,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/fence_wood_10.png"
+    },
+    {
+      "name": "fence_wood_11",
+      "category": "fence",
+      "subcategory": "fence_wood",
+      "fence_set": "fence_wood",
+      "bitmask": 11,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/fence_wood_11.png"
+    },
+    {
+      "name": "fence_wood_12",
+      "category": "fence",
+      "subcategory": "fence_wood",
+      "fence_set": "fence_wood",
+      "bitmask": 12,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/fence_wood_12.png"
+    },
+    {
+      "name": "fence_wood_13",
+      "category": "fence",
+      "subcategory": "fence_wood",
+      "fence_set": "fence_wood",
+      "bitmask": 13,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/fence_wood_13.png"
+    },
+    {
+      "name": "fence_wood_14",
+      "category": "fence",
+      "subcategory": "fence_wood",
+      "fence_set": "fence_wood",
+      "bitmask": 14,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/fence_wood_14.png"
+    },
+    {
+      "name": "fence_wood_15",
+      "category": "fence",
+      "subcategory": "fence_wood",
+      "fence_set": "fence_wood",
+      "bitmask": 15,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/fence_wood_15.png"
+    },
+    {
+      "name": "wall_stone_00",
+      "category": "fence",
+      "subcategory": "wall_stone",
+      "fence_set": "wall_stone",
+      "bitmask": 0,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/wall_stone_00.png"
+    },
+    {
+      "name": "wall_stone_01",
+      "category": "fence",
+      "subcategory": "wall_stone",
+      "fence_set": "wall_stone",
+      "bitmask": 1,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/wall_stone_01.png"
+    },
+    {
+      "name": "wall_stone_02",
+      "category": "fence",
+      "subcategory": "wall_stone",
+      "fence_set": "wall_stone",
+      "bitmask": 2,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/wall_stone_02.png"
+    },
+    {
+      "name": "wall_stone_03",
+      "category": "fence",
+      "subcategory": "wall_stone",
+      "fence_set": "wall_stone",
+      "bitmask": 3,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/wall_stone_03.png"
+    },
+    {
+      "name": "wall_stone_04",
+      "category": "fence",
+      "subcategory": "wall_stone",
+      "fence_set": "wall_stone",
+      "bitmask": 4,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/wall_stone_04.png"
+    },
+    {
+      "name": "wall_stone_05",
+      "category": "fence",
+      "subcategory": "wall_stone",
+      "fence_set": "wall_stone",
+      "bitmask": 5,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/wall_stone_05.png"
+    },
+    {
+      "name": "wall_stone_06",
+      "category": "fence",
+      "subcategory": "wall_stone",
+      "fence_set": "wall_stone",
+      "bitmask": 6,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/wall_stone_06.png"
+    },
+    {
+      "name": "wall_stone_07",
+      "category": "fence",
+      "subcategory": "wall_stone",
+      "fence_set": "wall_stone",
+      "bitmask": 7,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/wall_stone_07.png"
+    },
+    {
+      "name": "wall_stone_08",
+      "category": "fence",
+      "subcategory": "wall_stone",
+      "fence_set": "wall_stone",
+      "bitmask": 8,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/wall_stone_08.png"
+    },
+    {
+      "name": "wall_stone_09",
+      "category": "fence",
+      "subcategory": "wall_stone",
+      "fence_set": "wall_stone",
+      "bitmask": 9,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/wall_stone_09.png"
+    },
+    {
+      "name": "wall_stone_10",
+      "category": "fence",
+      "subcategory": "wall_stone",
+      "fence_set": "wall_stone",
+      "bitmask": 10,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/wall_stone_10.png"
+    },
+    {
+      "name": "wall_stone_11",
+      "category": "fence",
+      "subcategory": "wall_stone",
+      "fence_set": "wall_stone",
+      "bitmask": 11,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/wall_stone_11.png"
+    },
+    {
+      "name": "wall_stone_12",
+      "category": "fence",
+      "subcategory": "wall_stone",
+      "fence_set": "wall_stone",
+      "bitmask": 12,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/wall_stone_12.png"
+    },
+    {
+      "name": "wall_stone_13",
+      "category": "fence",
+      "subcategory": "wall_stone",
+      "fence_set": "wall_stone",
+      "bitmask": 13,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/wall_stone_13.png"
+    },
+    {
+      "name": "wall_stone_14",
+      "category": "fence",
+      "subcategory": "wall_stone",
+      "fence_set": "wall_stone",
+      "bitmask": 14,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/wall_stone_14.png"
+    },
+    {
+      "name": "wall_stone_15",
+      "category": "fence",
+      "subcategory": "wall_stone",
+      "fence_set": "wall_stone",
+      "bitmask": 15,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/wall_stone_15.png"
+    },
+    {
+      "name": "hedge_00",
+      "category": "fence",
+      "subcategory": "hedge",
+      "fence_set": "hedge",
+      "bitmask": 0,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/hedge_00.png"
+    },
+    {
+      "name": "hedge_01",
+      "category": "fence",
+      "subcategory": "hedge",
+      "fence_set": "hedge",
+      "bitmask": 1,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/hedge_01.png"
+    },
+    {
+      "name": "hedge_02",
+      "category": "fence",
+      "subcategory": "hedge",
+      "fence_set": "hedge",
+      "bitmask": 2,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/hedge_02.png"
+    },
+    {
+      "name": "hedge_03",
+      "category": "fence",
+      "subcategory": "hedge",
+      "fence_set": "hedge",
+      "bitmask": 3,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/hedge_03.png"
+    },
+    {
+      "name": "hedge_04",
+      "category": "fence",
+      "subcategory": "hedge",
+      "fence_set": "hedge",
+      "bitmask": 4,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/hedge_04.png"
+    },
+    {
+      "name": "hedge_05",
+      "category": "fence",
+      "subcategory": "hedge",
+      "fence_set": "hedge",
+      "bitmask": 5,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/hedge_05.png"
+    },
+    {
+      "name": "hedge_06",
+      "category": "fence",
+      "subcategory": "hedge",
+      "fence_set": "hedge",
+      "bitmask": 6,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/hedge_06.png"
+    },
+    {
+      "name": "hedge_07",
+      "category": "fence",
+      "subcategory": "hedge",
+      "fence_set": "hedge",
+      "bitmask": 7,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/hedge_07.png"
+    },
+    {
+      "name": "hedge_08",
+      "category": "fence",
+      "subcategory": "hedge",
+      "fence_set": "hedge",
+      "bitmask": 8,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/hedge_08.png"
+    },
+    {
+      "name": "hedge_09",
+      "category": "fence",
+      "subcategory": "hedge",
+      "fence_set": "hedge",
+      "bitmask": 9,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/hedge_09.png"
+    },
+    {
+      "name": "hedge_10",
+      "category": "fence",
+      "subcategory": "hedge",
+      "fence_set": "hedge",
+      "bitmask": 10,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/hedge_10.png"
+    },
+    {
+      "name": "hedge_11",
+      "category": "fence",
+      "subcategory": "hedge",
+      "fence_set": "hedge",
+      "bitmask": 11,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/hedge_11.png"
+    },
+    {
+      "name": "hedge_12",
+      "category": "fence",
+      "subcategory": "hedge",
+      "fence_set": "hedge",
+      "bitmask": 12,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/hedge_12.png"
+    },
+    {
+      "name": "hedge_13",
+      "category": "fence",
+      "subcategory": "hedge",
+      "fence_set": "hedge",
+      "bitmask": 13,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/hedge_13.png"
+    },
+    {
+      "name": "hedge_14",
+      "category": "fence",
+      "subcategory": "hedge",
+      "fence_set": "hedge",
+      "bitmask": 14,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/hedge_14.png"
+    },
+    {
+      "name": "hedge_15",
+      "category": "fence",
+      "subcategory": "hedge",
+      "fence_set": "hedge",
+      "bitmask": 15,
+      "bitmask_system": "fence4",
+      "path": "terrain/fences/hedge_15.png"
+    }
+  ]
+}
