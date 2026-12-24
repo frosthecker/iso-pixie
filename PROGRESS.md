@@ -135,3 +135,41 @@ silhouettes/materials; 14 crops + 4 growth stages are clean.
   looks, 14 crops, 56 stages, 30 props, 416 terrain tiles, 24 sheets; all
   terrain PNGs RGBA 64x96; manifest paths match disk 1:1; `test_barn.png`
   sha256 still `c6961c74...efeba2`; repo root clean (no `__pycache__`).
+
+### Step 6 — true multi-level cliff / ramp / stair elevation revision
+- Reworked `render_terrain_cliff()` to system A: every elevated tile carries
+  its own raised grass top at `z = H` (world H=8 -> 16px screen at zoom=2 for
+  level 1; H=16 -> 32px for level 2) directly above its vertical earth face.
+  `straight_SW/SE` = visible front-left/front-right walls, `straight_NE/NW` =
+  back-edge rims, `outer_S/W/E` = raised convex corners with walls + rims,
+  `outer_N` = back rims only, sea walls add the existing water apron.
+- Inner corners are solid L-shaped raised plateau tiles: elevated top at
+  `z = H` with the cut-out quadrant as low grass at `z = 0`, exterior raised
+  faces + interior notch walls from `0..H`, and 1px outlines on all faces.
+- Rewrote `_cliff_face_color()`: replaced horizontal plank stripes with
+  multi-scale mottled earth clusters, subtle warped strata, segmented wandering
+  vertical root crevices, jittered periodic boulders/fieldstones and 14
+  wrapped pebbles. Added jagged turf overhang (`_cliff_grass_lip_depth()`:
+  ~0.78–1.52 world units = 2–3px screen) with a 1px dark shadow beneath it.
+- Ramps/stairs now use `fringe=True` side skirts so the grass lip follows the
+  earth skirt (grass + dirt ramps); ramp height stays `RAMP_HEIGHT = 8.0`
+  (16px screen) and `STAIR_STEPS = 4`, high edges flush at `z = 8` with
+  level-1 plateau tops in the 2:1 projection (verified with isolated and
+  in-map junction composites for grass ramp, dirt ramp, stone steps, wood
+  stairs).
+- Fixed demo scene clipping: `_terrain_scene()` now auto-fits full 64x96 tile
+  canvases (including raised cliff overlays and sea-wall aprons) with padding;
+  `origin` kept for signature compatibility but ignored. Updated
+  `_terrain_demo_cliffs()` to system A with automatic cliff-kind selection and
+  ramps/stairs overlaid on grass base at low cells.
+- Re-verified inner corner composites (N/E/S/W) in elevated maps: no
+  background gaps or outline seams.
+- Regenerated full pack in `~/Projects/iso_farm_work/pack`: still 13 buildings,
+  3 barn looks, 14 crops, 56 stages, 30 props, 416 terrain tiles (26 base,
+  282 transitions, 32 cliffs, 16 ramps, 12 bridges, 48 fences), 24 sheets;
+  manifest paths match disk 1:1; all terrain PNGs RGBA 64x96; `test_barn.png`
+  sha256 unchanged `c6961c74abb6df26bef5695e10e6289812bd9dc266e3719260469a2c77efeba2`;
+  repo root has no `__pycache__`.
+- Dev previews for this revision live in
+  `~/Projects/iso_farm_work/terrain_dev/` (`cliff_v2_x3.png`,
+  `demo_cliffs_v2.png`, junction crops `j_*_x4.png`, `iso_map_*`, etc.).
